@@ -112,6 +112,18 @@ const services = [{
 
 const dataportfolio = [
   {
+    img: require('./assets/images/thaylo.png'),
+    title: "Thaylo — Global AI School",
+    description: "A mastery-based learning platform powered by AI and human pedagogy, featuring personalized AI instructors, Bloom Buddy check-ins, and a parent dashboard for Grade 4 and beyond.",
+    link: "https://thaylo.turquoisesolution.com/",
+  },
+  {
+    img: require('./assets/images/autogemzgo.png'),
+    title: "AutoGemzGo — Car Auction Platform",
+    description: "Pakistan's first real-time car auction platform where users can buy, sell, and bid on vehicles with advanced search filters and zero commission on deals.",
+    link: "https://www.autogemzgo.com/",
+  },
+  {
     img: require('./assets/images/dmtracker.png'),
     title: "DMTracker.ai — Social Outreach Analytics",
     description: "A tracking system for social media campaigns featuring real-time analytics and systematized monitoring to optimize outreach conversion rates.",
