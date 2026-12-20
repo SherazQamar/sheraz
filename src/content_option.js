@@ -2,13 +2,13 @@
 
 export const person = {
   name: "Sheraz Qamar",
-  role: "full stack developer",
+  role: "full stack and AI/ML developer",
   photo: require("./assets/images/self.webp"),
   photoAlt: "Sheraz Qamar in a dark suit and mint tie",
 };
 
 export const intro = {
-  text: "I’m Sheraz Qamar, full stack developer and co-founder of GenVision AI. Spin the orbit to explore my work, then pick a project to bring it on screen.",
+  text: "I’m Sheraz Qamar, full stack and AI/ML developer and co-founder of GenVision AI. Spin the orbit to explore my work, then pick a project to bring it on screen.",
 };
 
 // The topics in orbit. `headline` completes "I build … end to end".
@@ -158,7 +158,7 @@ export const layers = [
 export const about = {
   title: "One partner from first screen to deployment",
   paragraphs: [
-    "As a full stack developer and co-founder of GenVision AI, I build dynamic, scalable products that help businesses thrive online.",
+    "As a full stack and AI/ML developer and co-founder of GenVision AI, I build dynamic, scalable products that help businesses thrive online.",
     "I work across front end and back end, so the interface, the data and the infrastructure are designed together. My goal is to simplify complex challenges and be a reliable partner throughout.",
   ],
   link: { label: "Visit GenVision AI", url: "https://www.genvision-ai.com/" },

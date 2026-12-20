@@ -1,6 +1,6 @@
 {
   "short_name": "Sheraz Qamar",
-  "name": "Sheraz Qamar, full stack developer",
+  "name": "Sheraz Qamar, full stack and AI/ML developer",
   "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
   "start_url": ".",
   "display": "standalone",
