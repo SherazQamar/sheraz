@@ -1,14 +1,6 @@
-import React from 'react';
+import React from "react";
 import ReactDOM from "react-dom/client";
-import App from './app/App';
-import './index.css';
+import "./index.css";
+import App from "./app/App";
 
-const basePath = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
-if (basePath && window.location.pathname === "/") {
-    window.history.replaceState(null, "", basePath);
-}
-
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
-    <App />
-);
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);

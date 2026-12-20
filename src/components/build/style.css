@@ -1,0 +1,186 @@
+.build {
+  height: 420vh;
+  background: var(--pale);
+}
+
+.build__pin {
+  position: sticky;
+  top: var(--nav);
+  display: grid;
+  align-items: center;
+  height: calc(100svh - var(--nav));
+  overflow: hidden;
+}
+
+.build__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.build__steps {
+  margin-top: 22px;
+}
+
+.build__steps button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.build__steps strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* The description opens by growing its grid row from nothing. */
+.build__steps button > span {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s;
+}
+
+.build__steps button > span > span {
+  overflow: hidden;
+}
+
+.build__steps .is-on {
+  background: var(--main);
+  color: #fff;
+}
+
+.build__steps .is-on > span {
+  grid-template-rows: 1fr;
+}
+
+.build__scene {
+  display: grid;
+  place-items: center;
+  height: min(680px, 76svh);
+  perspective: 1700px;
+}
+
+.build__stack {
+  --size: clamp(190px, min(25vw, 41svh), 330px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+}
+
+.build__layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 2px solid var(--main);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: -9px 9px 0 var(--main);
+  color: var(--main);
+  transition: background 0.3s, color 0.3s;
+}
+
+.build__layer.is-on {
+  border-color: var(--ink);
+  background: var(--hot);
+  box-shadow: -9px 9px 0 var(--ink);
+  color: var(--ink);
+}
+
+.build__layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Upright phones and tablets: the stack sits above the steps. */
+@media (max-width: 860px) {
+  .build__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .build__scene {
+    order: -1;
+    height: 43svh;
+  }
+
+  .build__stack {
+    --size: min(230px, 19svh);
+  }
+
+  .build h2 {
+    font-size: 27px;
+  }
+
+  .build__steps {
+    margin-top: 8px;
+  }
+
+  .build__steps button {
+    min-height: 44px;
+    padding: 5px 12px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .build__steps strong {
+    font-size: 17px;
+  }
+}
+
+/* Short phones. */
+@media (max-width: 860px) and (max-height: 680px) {
+  .build__scene {
+    height: 33svh;
+  }
+
+  .build__stack {
+    --size: 14svh;
+  }
+
+  .build h2 {
+    font-size: 22px;
+  }
+}
+
+/* Phones held sideways: back to two columns, tightened to fit the height. */
+@media (min-width: 540px) and (max-height: 560px) {
+  .build__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .build__scene {
+    order: 0;
+    height: calc(100svh - var(--nav));
+  }
+
+  .build__stack {
+    --size: 38svh;
+  }
+
+  .build h2 {
+    font-size: 20px;
+  }
+
+  .build__steps {
+    margin-top: 4px;
+  }
+
+  .build__steps button {
+    min-height: 0;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .build__steps strong {
+    font-size: 15px;
+  }
+}

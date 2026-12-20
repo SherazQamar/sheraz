@@ -1,0 +1,127 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--main);
+  color: #fff;
+}
+
+.hero__dots {
+  position: absolute;
+  inset: -80px;
+  background: radial-gradient(#ffffff3d 1.3px, transparent 1.6px) 0 0 / 32px 32px;
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 8px;
+  min-height: min(800px, calc(100svh - var(--nav)));
+}
+
+.hero h1 {
+  font-size: clamp(40px, 4.5vw, 60px);
+}
+
+.hero__word {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0.14em 0 0.16em;
+  padding: 0.06em 0.22em 0.12em;
+  border-radius: 0.2em;
+  background: #fff;
+  color: var(--main);
+  font-weight: 600;
+  letter-spacing: inherit;
+  line-height: 1.1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hero__word:hover {
+  background: var(--pale);
+}
+
+.hero__text p {
+  max-width: 42ch;
+  margin: 20px 0 26px;
+  font-size: 17px;
+}
+
+.hero__orbit {
+  height: min(660px, 74svh);
+  min-height: 470px;
+}
+
+.hero__orbit canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.hero__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 76px;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--deep);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hero__actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.hero__actions button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--main);
+  font-weight: 600;
+}
+
+.hero__actions .hero__tour {
+  background: none;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #ffffff80;
+}
+
+@media (max-width: 1000px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 60px);
+  }
+
+  .hero__text p {
+    max-width: 56ch;
+  }
+
+  .hero__orbit {
+    height: clamp(440px, 72vw, 620px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Room for three lines, so the page doesn't jump as the tour moves on. */
+  .hero__info {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 146px;
+  }
+}

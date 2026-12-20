@@ -1,63 +1,53 @@
-import React, { useEffect } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import {
-  BrowserRouter as Router,
-  useLocation,
-} from "react-router-dom";
-import { FaWhatsapp } from "react-icons/fa";
-import withRouter from "../hooks/withRouter";
-import AppRoutes from "./routes";
-import Headermain from "../header";
-import AnimatedCursor  from "../hooks/AnimatedCursor";
-import { introdata } from "../content_option";
-import "./App.css";
-
-function _ScrollToTop(props) {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return props.children;
-}
-const ScrollToTop = withRouter(_ScrollToTop);
+import React, { useCallback, useEffect, useState } from "react";
+import { person } from "../content_option";
+import { Header } from "../components/header";
+import { Hero } from "../components/hero";
+import { Build } from "../components/build";
+import { Work, FIRST } from "../components/work";
+import { About } from "../components/about";
+import { Contact } from "../components/contact";
+import { Search } from "../components/search";
 
 export default function App() {
+  // What the work section shows. `jump` asks it to scroll to a project, or to
+  // its own heading, once the new cards are on the page.
+  const [view, setView] = useState({ topic: "All", expanded: false, jump: null });
+  const [searching, setSearching] = useState(false);
+
+  const showProject = useCallback((index) => {
+    setView((v) => ({ topic: "All", expanded: v.expanded || index >= FIRST, jump: { index } }));
+  }, []);
+  const showTopic = useCallback((topic) => {
+    setView((v) => ({ ...v, topic, jump: { index: null } }));
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearching(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
-    <Router basename={process.env.PUBLIC_URL}>
-      <div className="cursor__dot">
-        <AnimatedCursor
-          innerSize={15}
-          outerSize={15}
-          color="255, 255 ,255"
-          outerAlpha={0.4}
-          innerScale={0.7}
-          outerScale={5}
-        />
-      </div>
-      <ScrollToTop>
-        <Headermain />
-        <AppRoutes />
-        <a
-          href={introdata.genvision_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="gv_float_btn"
-          aria-label="Visit GenVision AI"
-          title="Visit GenVision AI"
-        >
-          GV
-        </a>
-        <a
-          href={introdata.whatsapp_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="wa_float_btn"
-          aria-label="Chat on WhatsApp"
-          title="Chat on WhatsApp"
-        >
-          <FaWhatsapp aria-hidden="true" />
-        </a>
-      </ScrollToTop>
-    </Router>
+    <>
+      <Header onSearch={() => setSearching(true)} />
+      <main>
+        <Hero showProject={showProject} showTopic={showTopic} />
+        <Build />
+        <Work view={view} setView={setView} />
+        <About />
+        <Contact />
+      </main>
+      <footer className="footer">
+        <div className="wrap">
+          {person.name}, {person.role}
+        </div>
+      </footer>
+      {searching && <Search onClose={() => setSearching(false)} showProject={showProject} showTopic={showTopic} />}
+    </>
   );
 }

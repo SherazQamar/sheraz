@@ -1,0 +1,15 @@
+.contact {
+  padding-block: clamp(56px, 8vw, 110px);
+  background: var(--hot);
+}
+
+.contact__email {
+  display: block;
+  margin: 22px 0 26px;
+  font-size: clamp(21px, 5.6vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
